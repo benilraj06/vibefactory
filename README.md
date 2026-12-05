@@ -7,6 +7,7 @@ It's plain HTML, CSS and JS, so there's no build step, and it's hosted on GitHub
 ## Highlights
 - Black & white design with film grain, a cursor that inverts what it passes over, and a one-click colour flip
 - **The Vibe Machine**: visitors type an app idea and watch a build log type itself out while a mock app appears on a phone
+- **Shipped work:** PrintMyId (PWA) and Activity Tracker (Android), with screenshots in `assets/work/`
 - The site is itself an installable PWA (manifest + service worker), so it shows the work it sells
 
 ## Deploy

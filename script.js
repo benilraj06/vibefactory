@@ -20,6 +20,25 @@ $("#invertBtn").addEventListener("click", () => {
   try { localStorage.setItem("vf-inverted", root.classList.contains("inverted") ? "1" : "0"); } catch (e) {}
 });
 
+/* ---------- Mobile menu + active link ---------- */
+const nav = $(".nav"), menuBtn = $("#menuBtn");
+const setMenu = (open) => {
+  nav.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  document.body.style.overflow = open ? "hidden" : "";
+};
+menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+$$(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+const navMap = new Map($$(".nav-links a").map((a) => [a.getAttribute("href").slice(1), a]));
+const navIO = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) navMap.forEach((a, id) => a.classList.toggle("active", id === en.target.id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+navMap.forEach((_, id) => { const el = document.getElementById(id); if (el) navIO.observe(el); });
+
 /* ---------- Difference cursor ---------- */
 const cursor = $(".cursor");
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {

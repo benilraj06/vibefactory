@@ -1,5 +1,5 @@
 // Vibe Factory service worker — offline-first shell
-const CACHE = "vibefactory-v4";
+const CACHE = "vibefactory-v5";
 const ASSETS = ["./", "index.html", "style.css", "script.js", "manifest.webmanifest", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"];
 
 self.addEventListener("install", (e) => {

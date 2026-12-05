@@ -108,7 +108,41 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   transition: transform .6s var(--ease);
 }
 html.inverted .invert-dot { transform: rotate(180deg); }
-@media (max-width: 720px) { .nav-links { display: none; } }
+.nav-links a.active::after { transform: scaleX(1); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.menu-btn {
+  display: none; width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid currentColor; background: none; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.menu-btn span { width: 16px; height: 1.5px; background: currentColor; transition: transform .4s var(--ease); }
+.nav.open .menu-btn span:first-child { transform: translateY(3.25px) rotate(45deg); }
+.nav.open .menu-btn span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+@media (max-width: 720px) {
+  .menu-btn { display: flex; }
+  .nav.open { mix-blend-mode: normal; color: var(--fg); }
+  .nav-links {
+    position: fixed; inset: 0; z-index: -1;
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    padding: 0 var(--gutter);
+    background: var(--bg); color: var(--fg);
+    font-size: clamp(36px, 11vw, 56px); font-weight: 700; letter-spacing: -.03em;
+    clip-path: circle(0% at calc(100% - 96px) 38px);
+    transition: clip-path .7s var(--ease), visibility 0s .7s;
+    visibility: hidden;
+  }
+  .nav.open .nav-links {
+    clip-path: circle(150% at calc(100% - 96px) 38px); visibility: visible;
+    transition: clip-path .7s var(--ease), visibility 0s;
+  }
+  .nav-links a { opacity: 0; transform: translateY(20px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .nav.open .nav-links a { opacity: 1; transform: none; }
+  .nav.open .nav-links a:nth-child(2) { transition-delay: .05s; }
+  .nav.open .nav-links a:nth-child(3) { transition-delay: .1s; }
+  .nav.open .nav-links a:nth-child(4) { transition-delay: .15s; }
+  .nav.open .nav-links a:nth-child(5) { transition-delay: .2s; }
+  .nav-links a::after { bottom: 4px; height: 2px; }
+}
 
 /* ============ Buttons ============ */
 .btn {

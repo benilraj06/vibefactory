@@ -1,6 +1,6 @@
 /* ============ Vibe Factory ============ */
 // Change this to your real inbox — the contact form opens a pre-filled email to it.
-const CONTACT_EMAIL = "vibefactory@proton.me";
+const CONTACT_EMAIL = "hello@vibefactory.in";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

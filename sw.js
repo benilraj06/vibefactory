@@ -1,5 +1,5 @@
 // Vibe Factory service worker — offline-first shell
-const CACHE = "vibefactory-v9";
+const CACHE = "vibefactory-v10";
 const ASSETS = ["./", "index.html", "style.css", "script.js", "manifest.webmanifest", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -10,6 +10,8 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  // Leave third-party requests (analytics, fonts) to the browser.
+  if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {

@@ -15,6 +15,12 @@ It's plain HTML, CSS and JS, so there's no build step, and it's hosted on GitHub
 2. In the repo, go to **Settings → Pages → Source** and choose **GitHub Actions**.
 3. The `Deploy to GitHub Pages` workflow publishes the site at `https://<user>.github.io/vibefactory/`.
 
+## SEO
+- `robots.txt` and `sitemap.xml` (update `<lastmod>` when content changes)
+- Canonical URL, Open Graph / Twitter tags and share image (`assets/og-image.png`, 1200×630)
+- JSON-LD structured data in `index.html` for the business and its four apps
+- `privacy.html` explains analytics, fonts and the contact form
+
 ## Customise
 - Contact email: `CONTACT_EMAIL` at the top of `script.js`
 - After changing cached files, bump `CACHE` in `sw.js` so visitors get the new version
